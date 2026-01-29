@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Angelic Defense: Trumpesix Ignition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #020617;
+            font-family: 'Outfit', sans-serif;
+            user-select: none;
+            position: fixed;
+        }
+        #root {
+            width: 100%;
+            height: 100%;
+        }
+        canvas {
+            image-rendering: auto;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .bouncy-button {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .bouncy-button:active {
+            transform: scale(0.92);
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-floating {
+            animation: floating 4s infinite ease-in-out;
+        }
+        @keyframes cloud-move {
+            0% { transform: translateX(-10%); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateX(110%); opacity: 0; }
+        }
+        .heavenly-clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .cloud {
+            position: absolute;
+            background: white;
+            filter: blur(60px);
+            border-radius: 100%;
+            opacity: 0.3;
+            animation: cloud-move 60s linear infinite;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 0px;
+          height: 0px;
+        }
+
+        /* 9939777 EMERALD UPGRADE ANIMATIONS */
+        @keyframes emerald-ui-pulse {
+            0% { box-shadow: 0 0 0px rgba(44, 255, 0, 0); }
+            50% { box-shadow: 0 0 40px rgba(44, 255, 0, 0.6); }
+            100% { box-shadow: 0 0 0px rgba(44, 255, 0, 0); }
+        }
+        .upgrade-container-active {
+            animation: emerald-ui-pulse 0.8s ease-out;
+            border-color: #2cff00 !important;
+        }
+        @keyframes emerald-shimmer {
+            from { transform: translateX(-100%) skewX(-15deg); }
+            to { transform: translateX(200%) skewX(-15deg); }
+        }
+        .shimmer-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-effect::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(44, 255, 0, 0.4), transparent);
+            animation: emerald-shimmer 1.5s infinite;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
